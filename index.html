@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700;800&display=swap&subset=hebrew" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/confirm.css">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" style="display:none"><symbol id="ic-gift" viewBox="0 0 65 65" fill="none"><path d="M9.07952 34.1794C9.94057 35.0369 13.7024 35.2746 20.3651 34.8926C15.7451 34.1754 12.7005 33.4094 11.2313 32.5945C9.76208 31.7796 8.53785 30.4859 7.55859 28.7131C8.24815 32.0343 8.75512 33.8564 9.07952 34.1794Z" fill-rule="evenodd" clip-rule="evenodd" fill="#67DEFF"/>
@@ -556,6 +557,13 @@
   </div>
 </main>
 
+<!-- ================= PAGE: CONFIRM (checkout step 4) — 3 design options ================= -->
+<main class="page" id="page-confirm">
+  <div class="cp-wrap cf-wrap">
+    <div class="container cp" id="cf-root"></div>
+  </div>
+</main>
+
 <!-- ================= PAGE: SHOWS (live concerts) ================= -->
 <main class="page" id="page-shows">
   <section class="sh-hero">
@@ -642,8 +650,47 @@
   </div>
 </aside>
 
+<!-- ================= SECURE PAYMENT (prototype mock) ================= -->
+<div class="sp-overlay" id="sp-overlay" hidden>
+  <div class="sp-modal" role="dialog" aria-modal="true" aria-labelledby="sp-title">
+    <div class="sp-head">
+      <h3 id="sp-title">תשלום מאובטח</h3>
+      <button type="button" class="cd-x" id="sp-close" aria-label="סגירה"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+    <div class="sp-body" id="sp-form">
+      <div class="sp-amount"><span>סכום לחיוב</span><b id="sp-amount">₪0</b></div>
+      <div class="fld"><label for="sp-num">מספר כרטיס</label><input id="sp-num" type="text" dir="ltr" value="4580 1234 5678 9012" inputmode="numeric"></div>
+      <div class="sp-row">
+        <div class="fld"><label for="sp-exp">תוקף</label><input id="sp-exp" type="text" dir="ltr" value="08/29"></div>
+        <div class="fld"><label for="sp-cvv">CVV</label><input id="sp-cvv" type="text" dir="ltr" value="123" inputmode="numeric"></div>
+      </div>
+      <div class="fld"><label for="sp-id">תעודת זהות של בעל הכרטיס</label><input id="sp-id" type="text" dir="ltr" value="012345678" inputmode="numeric"></div>
+      <button type="button" class="btn btn-primary btn-block" id="sp-pay">תשלום</button>
+      <p class="sp-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>הדמיה של עמוד הסליקה · הפרטים ממולאים מראש לצורך הפרוטוטייפ</p>
+    </div>
+    <div class="sp-busy" id="sp-busy" hidden><span class="sp-spin"></span><b>מעבדים את התשלום…</b><small>אל תסגרו את החלון</small></div>
+  </div>
+</div>
+
+<!-- ================= PROTOTYPE SWITCHER (step 4 options) ================= -->
+<div class="proto-bar" id="proto-bar" hidden>
+  <span class="pb-lbl">סקיצה</span>
+  <div class="pb-seg" id="pb-variant">
+    <button type="button" data-v="a">A · קלאסי</button>
+    <button type="button" data-v="b">B · כרטיס</button>
+    <button type="button" data-v="c">C · קבלה</button>
+  </div>
+  <span class="pb-sep"></span>
+  <span class="pb-lbl">סטטוס</span>
+  <div class="pb-seg" id="pb-status">
+    <button type="button" data-s="ok">מאושרת</button>
+    <button type="button" data-s="pending">ממתינה לספק</button>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script src="js/app.js"></script>
+<script src="js/confirm.js"></script>
 </body>
 </html>

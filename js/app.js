@@ -1,5 +1,5 @@
 /* GetAway by BUYME — prototype logic (ES5, no build step)
-   Hash router pages: #home #versailles #cart #details #payment #shows */
+   Hash router pages: #home #versailles #cart #details #payment #confirm #shows */
 /* ES5 only */
 var B = 'https://media.bridgify.io/images/';
 var BRAND = {
@@ -879,13 +879,13 @@ function initPayment(){
   $('bm-code').onkeydown=function(e){ if(e.keyCode===13){ e.preventDefault(); applyVoucher(); } };
   $('py-submit').onclick=function(){
     var due=dueSum();
-    if(due===0 && PAY.vouchers.length){ toast('שלב האישור יתווסף בהמשך'); return; }
+    if(due===0 && PAY.vouchers.length){ placeOrder('buyme'); return; }
     if(PAY.method!=='card'){
       $('pm-err').innerHTML = PAY.vouchers.length ? 'נותרה יתרה לתשלום – בחרו כרטיס אשראי להשלמת התשלום' : 'יש לבחור אמצעי תשלום';
       var y=$('pm-buyme').getBoundingClientRect().top+window.pageYOffset-160; window.scrollTo({top:y,behavior:'smooth'});
       return;
     }
-    toast('מעבר לעמוד סליקה מאובטח – יתווסף בהמשך');
+    openSecurePay();
   };
 }
 
@@ -933,7 +933,9 @@ function route(){
   if(name==='payment' && !CART.length){ location.hash='#cart'; return; }
   if(name==='payment' && !PAYER){ location.hash='#details'; return; }
   if(name==='payment') renderPayment();
-  if(name!=='cart' && name!=='details' && name!=='payment' && document.getElementById('page-'+name)) lastBrowse=name;
+  if(typeof showProtoBar==='function') showProtoBar(name==='confirm');
+  if(name==='confirm' && typeof renderConfirm==='function') renderConfirm();
+  if(name!=='cart' && name!=='details' && name!=='payment' && name!=='confirm' && document.getElementById('page-'+name)) lastBrowse=name;
   var page=document.getElementById('page-'+name) || document.getElementById('page-home');
   var all=document.querySelectorAll('.page');
   for(var i=0;i<all.length;i++) all[i].className='page';
