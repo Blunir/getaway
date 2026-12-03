@@ -1,0 +1,23 @@
+/* GetAway by BUYME — clickable checkout steps + details autofill */
+
+/* steps you can jump to */
+.progress li.go{cursor:pointer}
+.progress li.go .pg-num{transition:background-color .15s,box-shadow .15s,transform .15s}
+.progress li.go:hover .pg-num{background-color:var(--btn-primary-hover);transform:scale(1.08)}
+.progress li.go:hover .pg-label{color:var(--btn-primary-hover);text-decoration:underline;text-underline-offset:3px}
+.progress li.go:focus-visible{outline:none}
+.progress li.go:focus-visible .pg-num{box-shadow:0 0 0 4px #FFE2BB}
+
+/* a later step that was already completed and is still valid (you came back and changed nothing) */
+.progress li.reach .pg-num{background:#fff;color:var(--btn-primary);font-weight:800;box-shadow:inset 0 0 0 2px var(--btn-primary),0 0 0 4px var(--g01)}
+.progress li.reach .pg-label{color:var(--btn-primary);font-weight:600}
+.progress li.reach.go:hover .pg-num{background:var(--btn-secondary-hover)}
+
+/* step 2 — autofill (prototype helper, deliberately not in the design language) */
+.dt-hrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.dt-hrow .dt-h{margin-bottom:0}
+.dt-card .dt-hrow{margin-bottom:18px}
+.autofill{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px dashed var(--g03);border-radius:6px;background:var(--g01);color:var(--g06);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:border-color .15s,color .15s}
+.autofill:hover{border-color:var(--g05);color:var(--g08)}
+.autofill svg{width:15px;height:15px;color:#FFC400}
+@media print{.autofill{display:none}}
